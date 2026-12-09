@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import Logo from "../Logo";
@@ -6,10 +7,10 @@ import s from "./Marquee.module.css";
 
 const ROW_A = ["Art", "Architecture", "Mystery", "Oasis"];
 const ROW_B = [
-  { w: "Rose plaster", img: "/media/arch/stairs-pots.avif" },
-  { w: "Desert gardens", img: "/media/arch/patio-olive.avif" },
-  { w: "Blue water", img: "/media/roof/pool-sun.avif" },
-  { w: "Slow evenings", img: "/media/life/drinks-mission.avif" },
+  { w: "Rose plaster", img: asset("/media/arch/stairs-pots.avif") },
+  { w: "Desert gardens", img: asset("/media/arch/patio-olive.avif") },
+  { w: "Blue water", img: asset("/media/roof/pool-sun.avif") },
+  { w: "Slow evenings", img: asset("/media/life/drinks-mission.avif") },
 ];
 
 export default function Marquee() {

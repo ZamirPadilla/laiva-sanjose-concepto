@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
@@ -38,7 +39,7 @@ export default function Footer() {
 
   return (
     <footer ref={root} className={`${s.footer} theme-noche`}>
-      <img className={`engraving engraving--light ${s.ill}`} src="/media/ill/agave.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      <img className={`engraving engraving--light ${s.ill}`} src={asset("/media/ill/agave.webp")} alt="" aria-hidden="true" loading="lazy" decoding="async" />
       <div className="wrap">
         <div className={s.top}>
           <div className={s.join}>

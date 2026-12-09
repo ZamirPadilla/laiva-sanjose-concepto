@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -158,7 +159,7 @@ export default function Header() {
       </header>
 
       <div id="site-menu" ref={menuRef} className={`${s.menu} theme-noche`} aria-hidden={!open} inert={!open} data-lenis-prevent>
-        <img className={`engraving engraving--light ${s.menuIll}`} src="/media/ill/cardon.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <img className={`engraving engraving--light ${s.menuIll}`} src={asset("/media/ill/cardon.webp")} alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <div className={s.menuGrid}>
           <nav className={s.menuNav} aria-label="Site">
             <ul>

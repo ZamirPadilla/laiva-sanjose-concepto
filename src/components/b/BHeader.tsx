@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -34,7 +35,7 @@ const TABS: Tab[] = [
     all: {
       label: "View all rooms",
       href: "/b/#rooms",
-      image: "/media/arch/patio-long.avif",
+      image: asset("/media/arch/patio-long.avif"),
     },
   },
   {
@@ -55,12 +56,12 @@ const TABS: Tab[] = [
           {
             label: "Rooftop pool",
             href: "/b/#rooftop",
-            image: "/media/roof/pool-sun.avif",
+            image: asset("/media/roof/pool-sun.avif"),
           },
           {
             label: "Central patio",
             href: "/b/#house",
-            image: "/media/arch/dsc-patio.avif",
+            image: asset("/media/arch/dsc-patio.avif"),
           },
         ],
       },
@@ -84,17 +85,17 @@ const TABS: Tab[] = [
           {
             label: "The old town",
             href: "/b/#arrival",
-            image: "/media/roof/aerial-town.avif",
+            image: asset("/media/roof/aerial-town.avif"),
           },
           {
             label: "Events & gatherings",
             href: "/b/#events",
-            image: "/media/arch/patio-chairs.avif",
+            image: asset("/media/arch/patio-chairs.avif"),
           },
           {
             label: "The Tasman Collection",
             href: "/b/#collection",
-            image: "/media/collection/santa-casa.avif",
+            image: asset("/media/collection/santa-casa.avif"),
           },
         ],
       },

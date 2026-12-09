@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import Link from "next/link";
 import Icon from "../Icon";
 import { AMENITIES } from "@/lib/data";
@@ -22,7 +23,7 @@ export default function BHouse() {
 
       <figure className={s.figure}>
         <img
-          src="/media/arch/facade-street.avif"
+          src={asset("/media/arch/facade-street.avif")}
           alt="The stepped rose-plaster façade of LAIVA San José on Calle Manuel Doblado"
           loading="lazy"
           decoding="async"

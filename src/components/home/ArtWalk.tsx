@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import { HOTEL } from "@/lib/data";
 import Icon from "../Icon";
 import s from "./ArtWalk.module.css";
@@ -34,7 +35,7 @@ export default function ArtWalk() {
       <div className="wrap">
         <figure className={`${s.band} media`} data-reveal="img">
           <img
-            src="/media/exp/artwalk.avif"
+            src={asset("/media/exp/artwalk.avif")}
             alt="Paintings on display along a street in the historic centre during the Art Walk"
             loading="lazy"
             data-parallax="0.12"

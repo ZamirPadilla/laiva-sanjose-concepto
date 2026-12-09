@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import { VENUES } from "@/lib/data";
 import s from "./BDining.module.css";
 
@@ -11,7 +12,7 @@ export default function BDining() {
         <h2 id="b-dining" className="b-title" data-reveal="lines">
           Our tables
         </h2>
-        <img className={`b-sketch ${s.sketch}`} src="/media/ill/agave.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <img className={`b-sketch ${s.sketch}`} src={asset("/media/ill/agave.webp")} alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <p className={`b-body ${s.lead}`} data-reveal="lines">
           A restaurant, a cocktail bar, a rooftop bar and a coffee bar, all under one rose-plaster roof.
         </p>

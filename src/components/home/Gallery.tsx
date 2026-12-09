@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import s from "./Gallery.module.css";
@@ -7,16 +8,16 @@ type Tile = { src: string; alt: string; dx: -1 | 0 | 1; dy: -1 | 0 | 1 };
 
 // 3 × 3 grid around the central patio; the patio opens to full bleed on scroll
 const TILES: Tile[] = [
-  { src: "/media/arch/circle-vertical.avif", alt: "Pink stucco stairs rising past a circular opening", dx: -1, dy: -1 },
-  { src: "/media/roof/pool-sun.avif", alt: "The rooftop pool under a clear sky", dx: 0, dy: -1 },
-  { src: "/media/arch/stairs-circle.avif", alt: "A stair climbing a pink wall beside a round window", dx: 1, dy: -1 },
-  { src: "/media/arch/entry-lamp.avif", alt: "The entrance corridor with its sun-shaped lamp", dx: -1, dy: 0 },
-  { src: "/media/arch/sphere.avif", alt: "A mirrored sphere hanging in a pink light well", dx: 1, dy: 0 },
-  { src: "/media/arch/facade-close.avif", alt: "The stepped pink facade with its planters", dx: -1, dy: 1 },
-  { src: "/media/arch/stairs-narrow.avif", alt: "A narrow staircase lit from above", dx: 0, dy: 1 },
-  { src: "/media/roof/night-pool-116.avif", alt: "The rooftop pool glowing blue at dusk", dx: 1, dy: 1 },
+  { src: asset("/media/arch/circle-vertical.avif"), alt: "Pink stucco stairs rising past a circular opening", dx: -1, dy: -1 },
+  { src: asset("/media/roof/pool-sun.avif"), alt: "The rooftop pool under a clear sky", dx: 0, dy: -1 },
+  { src: asset("/media/arch/stairs-circle.avif"), alt: "A stair climbing a pink wall beside a round window", dx: 1, dy: -1 },
+  { src: asset("/media/arch/entry-lamp.avif"), alt: "The entrance corridor with its sun-shaped lamp", dx: -1, dy: 0 },
+  { src: asset("/media/arch/sphere.avif"), alt: "A mirrored sphere hanging in a pink light well", dx: 1, dy: 0 },
+  { src: asset("/media/arch/facade-close.avif"), alt: "The stepped pink facade with its planters", dx: -1, dy: 1 },
+  { src: asset("/media/arch/stairs-narrow.avif"), alt: "A narrow staircase lit from above", dx: 0, dy: 1 },
+  { src: asset("/media/roof/night-pool-116.avif"), alt: "The rooftop pool glowing blue at dusk", dx: 1, dy: 1 },
 ];
-const CENTER = { src: "/media/arch/patio-olive.avif", alt: "The central patio, with an olive tree and woven chairs" };
+const CENTER = { src: asset("/media/arch/patio-olive.avif"), alt: "The central patio, with an olive tree and woven chairs" };
 
 // grid geometry (shared with the CSS): tile 27vw × 29vh on a 30vw × 32vh pitch
 const TW = 27, TH = 29, PX = 30, PY = 32;

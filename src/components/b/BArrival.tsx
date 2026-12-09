@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { useRef } from "react";
 import Icon from "../Icon";
 import { HOTEL } from "@/lib/data";
@@ -55,7 +56,7 @@ export default function BArrival() {
   return (
     <section ref={root} id="arrival" className={s.section} aria-labelledby="b-arrival">
       <div className={s.top} data-b-dark>
-        <img className={s.landscape} src="/media/roof/aerial-town.avif" alt="" loading="lazy" decoding="async" />
+        <img className={s.landscape} src={asset("/media/roof/aerial-town.avif")} alt="" loading="lazy" decoding="async" />
         <p className={`b-giant ${s.giant}`} aria-hidden="true">
           SJD <span className={s.arrow}>→</span> Centro
         </p>
@@ -101,7 +102,7 @@ export default function BArrival() {
         </div>
 
         <figure className={s.photo} data-reveal="up" data-delay="0.15">
-          <img src="/media/exp/artwalk.avif" alt="Galleries of the Art District, San José del Cabo" loading="lazy" decoding="async" />
+          <img src={asset("/media/exp/artwalk.avif")} alt="Galleries of the Art District, San José del Cabo" loading="lazy" decoding="async" />
           <figcaption className="b-small">
             The Art District, a short walk from the house.{" "}
             <a href={HOTEL.maps} target="_blank" rel="noopener noreferrer" className={s.dir}>

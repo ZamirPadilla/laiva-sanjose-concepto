@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, SplitText, useGSAP, onReady, prefersReducedMotion, padMasks } from "@/lib/gsap";
 import BookingBar from "../BookingBar";
@@ -130,8 +131,8 @@ export default function Hero() {
             <video
               ref={videoRef}
               className={s.video}
-              src="/media/film.mp4"
-              poster="/media/film-poster.jpg"
+              src={asset("/media/film.mp4")}
+              poster={asset("/media/film-poster.jpg")}
               muted
               loop
               playsInline

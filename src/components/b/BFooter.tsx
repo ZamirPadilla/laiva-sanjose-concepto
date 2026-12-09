@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "../Logo";
@@ -13,7 +14,7 @@ export default function BFooter() {
   const onHome = usePathname() === "/b/";
   const filmTile = (
     <>
-      <img src="/media/film-poster.jpg" alt="" loading="lazy" decoding="async" />
+      <img src={asset("/media/film-poster.jpg")} alt="" loading="lazy" decoding="async" />
       <span className={s.filmLabel}>
         Back to the film <Icon name="play" size={13} />
       </span>

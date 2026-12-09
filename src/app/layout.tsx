@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Homemade_Apple } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import Reveals from "@/components/Reveals";
@@ -12,6 +13,18 @@ const inter = Inter({
   display: "swap",
 });
 
+// Magneta (brandbook display face), bundled so it also loads under a base path.
+const magneta = localFont({
+  src: "../fonts/Magneta-Medium.ttf",
+  weight: "500",
+  style: "normal",
+  variable: "--font-magneta",
+  display: "swap",
+});
+
+// Set on the GitHub Pages build: share images resolve there, and the preview stays out of search.
+const PREVIEW_URL = process.env.NEXT_PUBLIC_SITE_URL;
+
 const hand = Homemade_Apple({
   subsets: ["latin"],
   weight: "400",
@@ -20,7 +33,8 @@ const hand = Homemade_Apple({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://laivasanjose.betasman.com"),
+  metadataBase: new URL(PREVIEW_URL || "https://laivasanjose.betasman.com"),
+  ...(PREVIEW_URL && { robots: { index: false, follow: false } }),
   title: {
     default: "LAIVA San José · Boutique hotel in the heart of San José del Cabo",
     template: "%s · LAIVA San José",
@@ -68,7 +82,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${hand.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${hand.variable} ${magneta.variable}`} suppressHydrationWarning>
       <head>
         <script
           // mark JS early so reveal states never flash
@@ -77,7 +91,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               "document.documentElement.classList.add('js');try{if(sessionStorage.getItem('laiva-seen'))document.documentElement.classList.add('seen')}catch(e){}",
           }}
         />
-        <link rel="preload" href="/fonts/Magneta-Medium.ttf" as="font" type="font/ttf" crossOrigin="" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>

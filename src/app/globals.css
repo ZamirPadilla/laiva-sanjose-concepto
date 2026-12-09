@@ -3,14 +3,6 @@
    Colours sampled from BRANDBOOK_final_laiva.pdf swatches (San José palette)
    ========================================================================== */
 
-@font-face {
-  font-family: "Magneta";
-  src: url("/fonts/Magneta-Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   /* brand palette */
   --crema: #f1e9d4;
@@ -34,7 +26,7 @@
   --line-light: rgba(241, 233, 212, 0.22);
 
   /* type */
-  --f-display: "Magneta", "Times New Roman", serif;
+  --f-display: var(--font-magneta), "Times New Roman", serif;
   --f-body: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
   --f-hand: var(--font-hand), cursive;
 

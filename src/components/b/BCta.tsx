@@ -1,10 +1,11 @@
 "use client";
+import { asset } from "@/lib/asset";
 import Icon from "../Icon";
 import { HOTEL } from "@/lib/data";
 import { openBooking } from "./bus";
 import s from "./BCta.module.css";
 
-export default function BCta({ title = "Start planning your stay", image = "/media/roof/pool-sunset.avif" }: { title?: string; image?: string }) {
+export default function BCta({ title = "Start planning your stay", image = asset("/media/roof/pool-sunset.avif") }: { title?: string; image?: string }) {
   return (
     <section className={s.section} data-b-dark aria-labelledby="b-cta">
       <div className={s.media}>

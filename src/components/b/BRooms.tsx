@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { useRef } from "react";
 import { ROOMS } from "@/lib/data";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
@@ -69,7 +70,7 @@ export default function BRooms() {
   return (
     <section ref={root} id="rooms" className={s.section} aria-labelledby="b-rooms">
       <div className={s.bg}>
-        <img className={s.bgImg} src="/media/arch/patio-long.avif" alt="" loading="lazy" decoding="async" />
+        <img className={s.bgImg} src={asset("/media/arch/patio-long.avif")} alt="" loading="lazy" decoding="async" />
         <div className={s.shade} aria-hidden="true" />
         <h2 id="b-rooms" className={`b-title b-title--xl ${s.title}`}>
           Our rooms

@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { useEffect, useRef, useState } from "react";
 import Icon from "../Icon";
 import { prefersReducedMotion } from "@/lib/gsap";
@@ -75,8 +76,8 @@ export default function BHomeHero() {
         media={
           <video
             ref={bg}
-            src="/media/film.mp4"
-            poster="/media/film-poster.jpg"
+            src={asset("/media/film.mp4")}
+            poster={asset("/media/film-poster.jpg")}
             muted
             loop
             playsInline
@@ -104,7 +105,7 @@ export default function BHomeHero() {
 
       {film && (
         <div className={s.modal} role="dialog" aria-modal="true" aria-label="LAIVA San José film" data-film>
-          <video className={s.full} src="/media/film.mp4" poster="/media/film-poster.jpg" controls autoPlay playsInline />
+          <video className={s.full} src={asset("/media/film.mp4")} poster={asset("/media/film-poster.jpg")} controls autoPlay playsInline />
           <button ref={closeBtn} type="button" className={s.close} onClick={() => setFilm(false)} aria-label="Close the film">
             <Icon name="close" size={18} />
           </button>

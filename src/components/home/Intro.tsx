@@ -1,10 +1,11 @@
+import { asset } from "@/lib/asset";
 import Icon from "../Icon";
 import s from "./Intro.module.css";
 
 export default function Intro() {
   return (
     <section id="intro" className={`${s.intro} theme-crema`}>
-      <img className={`engraving ${s.ill}`} src="/media/ill/palm.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" data-parallax="0.35" />
+      <img className={`engraving ${s.ill}`} src={asset("/media/ill/palm.webp")} alt="" aria-hidden="true" loading="lazy" decoding="async" data-parallax="0.35" />
 
       <div className="wrap">
         <div className={s.head}>

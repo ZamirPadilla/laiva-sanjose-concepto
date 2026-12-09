@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { useEffect, useRef, useState } from "react";
 import { gsap, SplitText, prefersReducedMotion, padMasks } from "@/lib/gsap";
 import { HOTEL, REVIEWS } from "@/lib/data";
@@ -63,7 +64,7 @@ export default function Reviews() {
       onFocus={() => (paused.current = true)}
       onBlur={() => (paused.current = false)}
     >
-      <img className={`engraving engraving--light ${s.ill}`} src="/media/ill/biznaga.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      <img className={`engraving engraving--light ${s.ill}`} src={asset("/media/ill/biznaga.webp")} alt="" aria-hidden="true" loading="lazy" decoding="async" />
       <div className={`wrap ${s.grid}`}>
         <div className={s.side}>
           <p className="t-hand hand-label" data-reveal="fade">

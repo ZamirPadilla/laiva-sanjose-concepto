@@ -10,6 +10,13 @@ Prototipo en código del sitio de LAIVA San José by Tasman, con dos propuestas 
 
 El selector **Option A / B** lleva a la página equivalente de la otra opción.
 
+## Verlo en línea
+
+- Opción A: https://zamirpadilla.github.io/laiva-sanjose-concepto/
+- Opción B: https://zamirpadilla.github.io/laiva-sanjose-concepto/b/
+
+Se publica con GitHub Pages cada vez que se sube un cambio a `main` (ver `.github/workflows/pages.yml`). Esa versión no se indexa en buscadores.
+
 ## Cómo correrlo
 
 ```bash
@@ -19,6 +26,8 @@ npm run build    # export estático en /out
 ```
 
 Para revisar el export, sirve la carpeta `out` con cualquier servidor estático, por ejemplo `python3 -m http.server 4310 --directory out`.
+
+Para construirlo como en GitHub Pages (dentro de una subcarpeta), define `NEXT_PUBLIC_BASE_PATH=/laiva-sanjose-concepto` antes de `npm run build`. Las rutas a archivos de `public/` pasan por `asset()` en `src/lib/asset.ts` para recibir ese prefijo.
 
 ## Stack
 

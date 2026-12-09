@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { COLLECTION, HOTEL } from "@/lib/data";
@@ -78,7 +79,7 @@ export default function Collection() {
       <div className="wrap">
         <div className={s.concierge} data-reveal="up">
           <figure className={`${s.cImg} media`}>
-            <img src="/media/arch/entry-lamp.avif" alt="" loading="lazy" />
+            <img src={asset("/media/arch/entry-lamp.avif")} alt="" loading="lazy" />
           </figure>
           <div className={s.cBody}>
             <p className="t-hand">Your concierge</p>

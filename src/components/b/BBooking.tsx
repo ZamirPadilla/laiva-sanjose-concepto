@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import Icon from "../Icon";
@@ -110,7 +111,7 @@ export default function BBooking() {
         />
         <div className={s.photo} aria-hidden="true">
           <img
-            src="/media/roof/pool-sunset.avif"
+            src={asset("/media/roof/pool-sunset.avif")}
             alt=""
             loading="lazy"
             decoding="async"

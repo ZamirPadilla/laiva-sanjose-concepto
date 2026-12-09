@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getLenis } from "@/lib/lenis";
 import { getRoom } from "@/lib/data";
@@ -6,10 +7,10 @@ import Icon from "../Icon";
 import s from "./RoomGallery.module.css";
 
 const HOUSE = [
-  { src: "/media/arch/patio-olive.avif", alt: "The central patio" },
-  { src: "/media/roof/pool-sun.avif", alt: "The rooftop pool" },
-  { src: "/media/arch/circle-vertical.avif", alt: "Stairs and a circular opening in rose plaster" },
-  { src: "/media/roof/bar-night.avif", alt: "Laiva Roof at night" },
+  { src: asset("/media/arch/patio-olive.avif"), alt: "The central patio" },
+  { src: asset("/media/roof/pool-sun.avif"), alt: "The rooftop pool" },
+  { src: asset("/media/arch/circle-vertical.avif"), alt: "Stairs and a circular opening in rose plaster" },
+  { src: asset("/media/roof/bar-night.avif"), alt: "Laiva Roof at night" },
 ];
 
 export default function RoomGallery({ slug }: { slug: string }) {

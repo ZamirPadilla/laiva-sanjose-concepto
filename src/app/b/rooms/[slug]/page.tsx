@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ROOMS } from "@/lib/data";
@@ -34,7 +35,7 @@ export default async function RoomPageB({ params }: { params: Promise<{ slug: st
       <BRoomGallery slug={slug} />
       <BRoomIncluded />
       <BRoomOthers slug={slug} />
-      <BCta title="Your room is waiting" image="/media/roof/night-pool-111.avif" />
+      <BCta title="Your room is waiting" image={asset("/media/roof/night-pool-111.avif")} />
     </>
   );
 }

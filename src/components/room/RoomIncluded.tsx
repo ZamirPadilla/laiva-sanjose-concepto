@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import { HOTEL } from "@/lib/data";
 import Icon, { type IconName } from "../Icon";
 import s from "./RoomIncluded.module.css";
@@ -13,7 +14,7 @@ const ITEMS: { icon: IconName; title: string; text: string }[] = [
 export default function RoomIncluded() {
   return (
     <section className={`${s.included} theme-noche`}>
-      <img className={`engraving engraving--light ${s.ill}`} src="/media/ill/cardon.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      <img className={`engraving engraving--light ${s.ill}`} src={asset("/media/ill/cardon.webp")} alt="" aria-hidden="true" loading="lazy" decoding="async" />
       <div className="wrap">
         <div className={s.head}>
           <p className="t-hand hand-label" data-reveal="fade">

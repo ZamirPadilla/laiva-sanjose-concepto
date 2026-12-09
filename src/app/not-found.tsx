@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Icon from "@/components/Icon";
@@ -15,7 +16,7 @@ export default function NotFound() {
     <>
     <Header />
     <main id="main" tabIndex={-1} className={`${s.page} theme-crema`}>
-      <img className={`engraving ${s.ill}`} src="/media/ill/cardon.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      <img className={`engraving ${s.ill}`} src={asset("/media/ill/cardon.webp")} alt="" aria-hidden="true" loading="lazy" decoding="async" />
       <div className={s.inner}>
         <p className="t-hand hand-label">Lost in the old town?</p>
         <h1 className="t-h1">This corner of the house doesn’t exist.</h1>

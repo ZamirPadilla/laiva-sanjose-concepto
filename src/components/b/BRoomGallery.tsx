@@ -1,10 +1,11 @@
+import { asset } from "@/lib/asset";
 import { getRoom } from "@/lib/data";
 import s from "./BRoomGallery.module.css";
 
 const HOUSE = [
-  { src: "/media/arch/patio-olive.avif", alt: "The central patio" },
-  { src: "/media/roof/pool-sun.avif", alt: "The rooftop pool" },
-  { src: "/media/arch/circle-vertical.avif", alt: "Stairs and a circular opening in rose plaster" },
+  { src: asset("/media/arch/patio-olive.avif"), alt: "The central patio" },
+  { src: asset("/media/roof/pool-sun.avif"), alt: "The rooftop pool" },
+  { src: asset("/media/arch/circle-vertical.avif"), alt: "Stairs and a circular opening in rose plaster" },
 ];
 
 /**

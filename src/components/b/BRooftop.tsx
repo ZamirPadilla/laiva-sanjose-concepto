@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import { VENUES } from "@/lib/data";
 import s from "./BRooftop.module.css";
 
@@ -10,7 +11,7 @@ export default function BRooftop() {
     <section id="rooftop" className={s.section} data-b-dark aria-labelledby="b-roof">
       <div className={s.media}>
         <img
-          src="/media/roof/pool-mission.avif"
+          src={asset("/media/roof/pool-mission.avif")}
           alt="The rooftop pool at LAIVA San José, with the bell towers of the Mission beyond"
           loading="lazy"
           decoding="async"

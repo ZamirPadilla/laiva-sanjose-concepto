@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { useEffect, useRef, useState } from "react";
 import { EXPERIENCES, HOTEL, MORE_EXPERIENCES } from "@/lib/data";
 import Icon from "../Icon";
@@ -37,7 +38,7 @@ export default function BExperiences() {
         <h2 id="b-exp" className="b-title" data-reveal="lines">
           Beyond the house
         </h2>
-        <img className={`b-sketch ${s.sketch}`} src="/media/ill/cardon.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <img className={`b-sketch ${s.sketch}`} src={asset("/media/ill/cardon.webp")} alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <p className={`b-body ${s.lead}`} data-reveal="lines">
           Between the Sea of Cortez and the Sierra de la Laguna, San José del Cabo is a doorway to the wild. Our
           concierge arranges every outing.
