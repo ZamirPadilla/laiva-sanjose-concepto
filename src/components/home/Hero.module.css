@@ -1,0 +1,195 @@
+.hero {
+  position: relative;
+  height: 230svh;
+  background: var(--crema);
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: clip-path;
+}
+.inner {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(17, 25, 4, 0.66) 0%, rgba(17, 25, 4, 0.18) 38%, rgba(17, 25, 4, 0) 55%),
+    linear-gradient(to bottom, rgba(17, 25, 4, 0.34), rgba(17, 25, 4, 0) 26%);
+  pointer-events: none;
+}
+
+.content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: calc(var(--header-h) + 18px) var(--pad) calc(var(--booking-h, 64px) + clamp(22px, 3.6vh, 40px) + clamp(28px, 4vh, 56px));
+  color: var(--crema);
+  pointer-events: none;
+}
+.titleWrap {
+  position: relative;
+}
+.kicker {
+  color: var(--crema);
+  margin-bottom: clamp(4px, 1vw, 14px);
+  padding-left: 0.5vw;
+}
+.h1 {
+  font-weight: 500;
+}
+.giant {
+  display: block;
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(92px, 20.5vw, 400px);
+  line-height: 0.78;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  margin-left: -0.04em;
+  padding-top: 0.08em;
+  /* room for the J's descender */
+  padding-bottom: 0.17em;
+}
+.char {
+  display: inline-block;
+}
+
+.booking {
+  position: absolute;
+  left: var(--pad);
+  right: calc(var(--pad) + 64px); /* room for the film control */
+  bottom: clamp(22px, 3.6vh, 40px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  z-index: 3;
+}
+/* play / pause for the background film */
+.film {
+  position: absolute;
+  right: var(--pad);
+  bottom: clamp(22px, 3.6vh, 40px);
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(241, 233, 212, 0.45);
+  color: var(--crema);
+  background: rgba(17, 25, 4, 0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition:
+    background 0.4s var(--ease-out),
+    color 0.4s var(--ease-out);
+}
+.film:hover {
+  background: var(--crema);
+  color: var(--noche);
+}
+/* words that frame the octagon window */
+.word {
+  position: absolute;
+  top: 50%;
+  margin-top: -0.5em;
+  font-size: clamp(40px, 5.8vw, 112px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--noche);
+  opacity: 0;
+  white-space: nowrap;
+}
+.wordL {
+  right: calc(71vw + 2.2vw);
+}
+.wordR {
+  left: calc(71vw + 2.2vw);
+  color: var(--vino);
+}
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(16vh - 3.2em);
+  text-align: center;
+  color: var(--vino);
+  opacity: 0;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    height: 200svh;
+  }
+  .content {
+    padding-bottom: calc(var(--booking-h, 120px) + 22px + 18px);
+  }
+  .booking {
+    right: var(--pad);
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .film {
+    top: calc(var(--header-h) + 10px);
+    bottom: auto;
+  }
+  .word {
+    top: auto;
+    margin: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: clamp(44px, 12vw, 72px);
+  }
+  .wordL {
+    top: calc(22vh - 1.15em);
+    right: 0;
+  }
+  .wordR {
+    bottom: calc(22vh - 1.15em);
+    left: 0;
+  }
+  .caption {
+    display: none;
+  }
+}
+.intro {
+  will-change: transform, opacity;
+}
+
+/* hidden only when JS will split and reveal it */
+:global(.js) .giant {
+  visibility: hidden;
+}
+
+/* reduced motion: nothing animates on scroll, so the hero is one screen instead of 2.3 */
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+  }
+}

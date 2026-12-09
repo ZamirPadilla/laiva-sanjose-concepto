@@ -1,0 +1,119 @@
+.section {
+  position: relative;
+  height: 100vh;
+  overflow: clip; /* clip, not hidden: tabbing into a card must never scroll the row sideways */
+  background: var(--b-bg);
+}
+.bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #fff;
+  will-change: clip-path;
+}
+.bgImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  will-change: transform, filter;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 41, 48, 0.22), rgba(16, 41, 48, 0.12) 50%, rgba(16, 41, 48, 0.4));
+}
+.title {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding-inline: var(--b-frame);
+}
+.note {
+  position: absolute;
+  z-index: 1;
+  right: max(var(--b-frame), 6vw);
+  bottom: clamp(28px, 7vh, 72px);
+  width: min(300px, 80vw);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rowWrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.row {
+  display: flex;
+  gap: 3vw;
+  width: max-content;
+  padding: 0 8vw 0 100vw;
+}
+.item {
+  flex: none;
+  pointer-events: auto;
+}
+.item .card {
+  width: clamp(320px, 36vw, 600px);
+  box-shadow: 0 30px 60px -30px rgba(10, 24, 28, 0.55);
+}
+
+@media (max-width: 900px) {
+  .section {
+    height: auto;
+  }
+  .bg {
+    position: relative;
+    height: 78svh;
+  }
+  .rowWrap {
+    position: static;
+    display: block;
+    pointer-events: auto;
+  }
+  .row {
+    width: auto;
+    gap: 10px;
+    padding: 14px var(--b-frame) 70px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .row::-webkit-scrollbar {
+    display: none;
+  }
+  .item {
+    scroll-snap-align: center;
+  }
+  .item .card {
+    width: 82vw;
+    aspect-ratio: 0.95;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section {
+    height: auto;
+  }
+  .bg {
+    position: relative;
+    height: 78svh;
+  }
+  .rowWrap {
+    position: static;
+    display: block;
+    pointer-events: auto;
+  }
+  .row {
+    width: auto;
+    padding: 14px var(--b-frame) 70px;
+    overflow-x: auto;
+  }
+}

@@ -1,0 +1,105 @@
+.amenities {
+  position: relative;
+  padding-block: clamp(100px, 12vw, 200px);
+  overflow: hidden;
+}
+.head {
+  display: grid;
+  grid-template-columns: 7fr 4fr;
+  align-items: end;
+  gap: clamp(30px, 6vw, 120px);
+  margin-bottom: clamp(56px, 6vw, 100px);
+}
+.head h2 {
+  margin-top: 16px;
+  max-width: 13ch;
+}
+.lead {
+  color: var(--muted);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+/* dark card, clean photo on top, copy on a solid panel below: no veil over the image */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--noche);
+  color: var(--crema);
+  will-change: transform;
+}
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.4s var(--ease-out);
+}
+.card:hover .img {
+  transform: scale(1.05);
+}
+.cardBody {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 44px clamp(22px, 2vw, 32px) clamp(26px, 2.4vw, 34px);
+  flex: 1;
+}
+/* icon sits on the seam between photo and panel */
+.icon {
+  position: absolute;
+  top: -28px;
+  left: clamp(22px, 2vw, 32px);
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--rosa);
+  color: var(--noche);
+  transition: transform 0.6s var(--ease-out);
+}
+.card:hover .icon {
+  transform: rotate(-8deg);
+}
+.text {
+  color: rgba(241, 233, 212, 0.68);
+  max-width: 36ch;
+}
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .head {
+    grid-template-columns: 1fr;
+  }
+  .grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+  .grid::-webkit-scrollbar {
+    display: none;
+  }
+  .card {
+    flex: none;
+    width: 76vw;
+    scroll-snap-align: start;
+  }
+}

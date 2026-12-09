@@ -1,0 +1,228 @@
+.rooms {
+  position: relative;
+  overflow: clip; /* clip, not hidden: focus must never scroll the track sideways */
+}
+.track {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: clamp(28px, 3vw, 56px);
+  height: 100svh;
+  padding: calc(var(--header-h) + 5vh) var(--pad) 6vh;
+  width: max-content;
+  will-change: transform;
+}
+.intro {
+  width: min(34vw, 560px);
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 26px;
+  padding-right: 3vw;
+}
+.intro h2 {
+  max-width: 10ch;
+  font-size: clamp(40px, 5.4vw, 96px);
+}
+.introText {
+  max-width: 40ch;
+  color: var(--muted);
+}
+.list {
+  display: flex;
+  gap: clamp(28px, 3vw, 56px);
+}
+/* every card the same size: a paper panel lifted off the rosa ground */
+.card {
+  position: relative;
+  flex: none;
+  width: clamp(300px, 26vw, 450px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 12px 12px 22px;
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  transition:
+    box-shadow 0.6s var(--ease-out),
+    transform 0.6s var(--ease-out);
+}
+.card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+.mediaLink {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-height: 0;
+}
+.media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--rosa-deep);
+}
+.media img {
+  position: absolute;
+  top: 0;
+  left: -10%;
+  width: 120%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.4s var(--ease-out);
+}
+.mediaLink:hover .media img {
+  transform: scale(1.06);
+}
+.info {
+  flex: none;
+  padding-inline: 8px;
+}
+.nameRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.kind {
+  font-size: 0.55em;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.latin {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.latin em {
+  font-family: var(--f-display);
+  font-style: normal;
+  font-size: 14px;
+}
+.ill {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.8;
+  flex: none;
+}
+.specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  padding: 12px 0 16px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* separators that never start a wrapped line: each item carries its dot on the
+   left and is pulled back by the dot's width; the line-start dots get clipped */
+.specs {
+  overflow: hidden;
+}
+.specs li {
+  margin-left: -21px;
+  padding-right: 21px;
+  white-space: nowrap;
+}
+.specs li::before {
+  content: "·";
+  display: inline-block;
+  width: 21px;
+  text-align: center;
+  opacity: 0.6;
+}
+.ctas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bookBtn {
+  --btn-bg: var(--vino);
+  --btn-fg: var(--crema);
+  --btn-hover: var(--noche);
+}
+
+.endCard {
+  justify-content: center;
+}
+.endCard {
+  padding: 0;
+  background: var(--vino);
+}
+.endInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 18px;
+  height: 100%;
+  padding: 36px;
+  background: var(--vino);
+  color: var(--crema);
+}
+.endInner :global(.t-hand) {
+  color: var(--rosa);
+}
+
+@media (max-width: 900px) {
+  .track {
+    flex-direction: column;
+    width: auto;
+    height: auto;
+    padding: clamp(90px, 14vw, 140px) 0;
+    gap: 40px;
+  }
+  .intro {
+    width: auto;
+    padding: 0 var(--pad);
+  }
+  .list {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0 var(--pad) 8px;
+    scroll-padding-inline: var(--pad);
+    gap: 18px;
+    scrollbar-width: none;
+  }
+  .list::-webkit-scrollbar {
+    display: none;
+  }
+  .card {
+    width: 78vw;
+    scroll-snap-align: start;
+  }
+  .mediaLink {
+    flex: none;
+    aspect-ratio: 4 / 5;
+  }
+  .endInner {
+    min-height: 60vh;
+  }
+}
+
+
+/* reduced motion on desktop: no pinned sideways scroll, so the row scrolls on its own and every
+   room (and the concierge card) stays reachable by mouse, touch and keyboard */
+@media (prefers-reduced-motion: reduce) and (min-width: 901px) {
+  .track {
+    width: auto;
+  }
+  .list {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+  }
+  .card {
+    scroll-snap-align: start;
+  }
+}

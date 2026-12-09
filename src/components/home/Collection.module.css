@@ -1,0 +1,206 @@
+.collection {
+  position: relative;
+  padding-block: clamp(90px, 10vw, 170px) clamp(100px, 12vw, 200px);
+  overflow: hidden;
+}
+
+/* concierge card */
+.concierge {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  background: var(--noche);
+  color: var(--crema);
+  margin-bottom: clamp(100px, 12vw, 200px);
+}
+.cImg {
+  min-height: 420px;
+}
+.cBody {
+  padding: clamp(32px, 4.4vw, 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.cBody > :global(.t-hand) {
+  color: var(--rosa);
+}
+.cBody h2 {
+  margin: 12px 0 22px;
+  max-width: 13ch;
+}
+.cText {
+  color: rgba(241, 233, 212, 0.75);
+  max-width: 46ch;
+}
+.cActions {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 36px;
+}
+.cPhones {
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+}
+.cPhones a {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.cPhones a:hover {
+  color: var(--rosa);
+}
+.cPhones :global(.t-label) {
+  color: rgba(241, 233, 212, 0.55);
+  min-width: 110px;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 7fr 4fr;
+  gap: clamp(30px, 6vw, 120px);
+  align-items: end;
+  margin-bottom: clamp(44px, 5vw, 80px);
+}
+.head h2 {
+  margin-top: 14px;
+}
+.lead {
+  color: var(--muted);
+}
+.dragHint {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--f-hand);
+  color: var(--vino);
+}
+
+.track {
+  display: flex;
+  gap: clamp(18px, 2vw, 32px);
+  overflow-x: auto;
+  padding: 10px max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))) 30px;
+  scroll-padding-inline: var(--pad);
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+}
+.track::-webkit-scrollbar {
+  display: none;
+}
+.dragging {
+  cursor: grabbing;
+}
+.dragging .card {
+  pointer-events: none;
+}
+.card {
+  flex: none;
+  width: clamp(280px, 24vw, 380px);
+}
+.stamp {
+  display: block;
+  background: var(--paper);
+  filter: drop-shadow(0 18px 30px rgba(17, 25, 4, 0.12));
+  transition: transform 0.8s var(--ease-out);
+}
+.card:nth-child(odd) .stamp {
+  transform: rotate(-1.2deg);
+}
+.card:nth-child(even) .stamp {
+  transform: rotate(1deg) translateY(18px);
+}
+.stamp:hover {
+  transform: rotate(0) translateY(-8px) !important;
+}
+.stampInner {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+}
+.photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 4.4;
+  overflow: hidden;
+  background: var(--rosa-soft);
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.4s var(--ease-out);
+}
+.stamp:hover .photo img {
+  transform: scale(1.06);
+}
+.postmark {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(250, 247, 242, 0.85);
+  color: var(--paper);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.25;
+  transform: rotate(-14deg);
+  padding: 10px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+}
+.postmark::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px dashed rgba(250, 247, 242, 0.7);
+}
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 22px 10px 12px;
+  color: var(--noche);
+}
+.logo {
+  height: 44px;
+  color: var(--noche);
+}
+.logo :global(svg) {
+  height: 100%;
+  width: auto;
+}
+.place {
+  color: var(--vino);
+}
+.text {
+  color: var(--muted);
+  min-height: 3.2em;
+}
+.cta {
+  margin-top: 6px;
+}
+
+@media (max-width: 900px) {
+  .concierge {
+    grid-template-columns: 1fr;
+  }
+  .cImg {
+    min-height: 260px;
+  }
+  .head {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    width: 74vw;
+  }
+}

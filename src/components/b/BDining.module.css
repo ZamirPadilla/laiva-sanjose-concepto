@@ -1,0 +1,104 @@
+.section {
+  padding: clamp(110px, 14vw, 210px) var(--b-frame) clamp(60px, 8vw, 120px);
+  background: var(--b-bg);
+}
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.sketch {
+  margin-top: 10px;
+  transform: rotate(5deg);
+}
+.lead {
+  max-width: 40ch;
+  margin-top: 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: clamp(44px, 5vw, 76px);
+}
+.item {
+  scroll-margin-top: 84px; /* menu links land with the photo clear of the header */
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 20px;
+}
+.media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 2px;
+  margin-bottom: 22px;
+}
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transition: transform 1.4s var(--ease-out);
+}
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 41, 48, 0.24);
+}
+.logo {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: 44%;
+  max-width: 180px;
+  transform: translate(-50%, -50%);
+}
+.item:hover .img {
+  transform: scale(1.05);
+}
+.type,
+.name,
+.tagline,
+.text,
+.hours {
+  padding-inline: clamp(4px, 1vw, 16px);
+}
+.type {
+  color: var(--b-ink-2);
+}
+.name {
+  margin-top: 10px;
+}
+.tagline {
+  margin-top: 8px;
+  color: var(--b-ink-2);
+}
+.text {
+  margin-top: 12px;
+  color: var(--b-ink-2);
+  max-width: 36ch;
+}
+.hours {
+  margin-top: 14px;
+  color: var(--b-ink);
+}
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 8px;
+  }
+}
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .media {
+    aspect-ratio: 4 / 3.4;
+  }
+}

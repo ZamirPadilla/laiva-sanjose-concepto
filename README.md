@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LAIVA San José · Concepto de rediseño
 
-## Getting Started
+Prototipo en código del sitio de LAIVA San José by Tasman, con dos propuestas para compararlas lado a lado. Es un upgrade del sitio actual, no un reinicio: conserva el orden de secciones, el motor de reservas, las habitaciones, los restaurantes y los datos de contacto, y encima añade una capa de marca construida desde el brandbook.
 
-First, run the development server:
+| | Opción A | Opción B |
+|---|---|---|
+| Idea | Más "Laiva": crema y verde noche, esquinas octagonales del manual, titulares Magneta, más color por sección | Más cerca de White Desert: papel y tinta Petróleo, tipografía en mayúsculas, fotos a sangre, reserva en un cajón lateral |
+| URL | `/` y `/rooms/[slug]/` | `/b/` y `/b/rooms/[slug]/` |
+| Código | `src/app/(a)/`, `src/components/home`, `src/components/room` | `src/app/b/`, `src/components/b` |
+
+El selector **Option A / B** lleva a la página equivalente de la otra opción.
+
+## Cómo correrlo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # export estático en /out
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Para revisar el export, sirve la carpeta `out` con cualquier servidor estático, por ejemplo `python3 -m http.server 4310 --directory out`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js 15 (App Router, export estático) · React 19 · TypeScript · GSAP 3.13 (ScrollTrigger y SplitText) · Lenis · CSS Modules.
 
-## Learn More
+## Documentación
 
-To learn more about Next.js, take a look at the following resources:
+- [NOTAS.md](NOTAS.md): qué se tomó del brandbook, referencias aplicadas, correcciones respecto al sitio actual, diferencias entre A y B y lo que falta validar con el hotel.
+- [AUDITORIA.md](AUDITORIA.md): rondas de revisión, hallazgos y cambios aplicados.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Aviso
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Concepto de diseño, no es el sitio oficial del hotel. Las fotos, logos y textos vienen del sitio actual de LAIVA San José, y la fuente Magneta es del brandbook; todos pertenecen a sus titulares. Antes de publicar falta confirmar con el hotel la licencia de Magneta y algunos datos aproximados (ver NOTAS.md).

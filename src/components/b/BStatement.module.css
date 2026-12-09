@@ -1,0 +1,42 @@
+.section {
+  position: relative;
+  padding: clamp(30px, 5vh, 70px) var(--b-frame) clamp(110px, 20vh, 220px);
+  background: var(--b-bg);
+}
+.block {
+  position: relative;
+  width: min(760px, 100%);
+  margin-inline: auto;
+}
+.label {
+  position: absolute;
+  left: 0;
+  top: -0.5em;
+  width: 31%;
+  color: var(--b-ink-2);
+}
+.label .sketch {
+  position: absolute;
+  right: 6%;
+  bottom: 30%;
+  width: auto;
+  height: clamp(70px, 6vw, 96px);
+  transform: rotate(-8deg);
+  opacity: 0.32;
+}
+.text {
+  color: var(--b-ink);
+}
+.tail {
+  color: var(--b-ink-3);
+}
+@media (max-width: 860px) {
+  .label {
+    position: static;
+    width: auto;
+    margin-bottom: 18px;
+  }
+  .label .sketch {
+    display: none;
+  }
+}

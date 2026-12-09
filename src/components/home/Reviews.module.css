@@ -1,0 +1,97 @@
+.reviews {
+  position: relative;
+  padding-block: clamp(100px, 11vw, 190px);
+  overflow: hidden;
+}
+.ill {
+  left: -6vw;
+  bottom: -8vw;
+  width: min(36vw, 520px);
+  opacity: 0.1;
+}
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3fr 8fr;
+  gap: clamp(40px, 6vw, 120px);
+}
+.side h2 {
+  margin-top: 14px;
+  max-width: 10ch;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 46px;
+}
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    background 0.4s,
+    color 0.4s;
+}
+.controls button:hover {
+  background: var(--crema);
+  color: var(--vino);
+}
+.flip {
+  transform: scaleX(-1);
+}
+.main {
+  position: relative;
+}
+.mark {
+  position: absolute;
+  /* hang into the margin on wide screens, but never past the screen edge */
+  left: max(-0.5em, calc(var(--pad) * -1 + 6px));
+  top: -0.36em;
+  font-family: var(--f-display);
+  font-size: clamp(140px, 16vw, 280px);
+  line-height: 1;
+  color: var(--rosa);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.quote {
+  position: relative;
+  font-family: var(--f-display);
+  font-size: clamp(30px, 3.7vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  min-height: 3.3em;
+}
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+  color: var(--rosa-soft);
+}
+.name {
+  font-family: var(--f-display);
+  font-size: 22px;
+  color: var(--crema);
+}
+.more {
+  margin-left: auto;
+  color: var(--crema);
+}
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .controls {
+    margin-top: 26px;
+  }
+  .more {
+    margin-left: 0;
+  }
+}
+

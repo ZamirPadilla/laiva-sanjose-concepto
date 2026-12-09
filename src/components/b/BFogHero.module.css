@@ -1,0 +1,134 @@
+.hero {
+  position: relative;
+  height: 175svh;
+  background: var(--b-bg);
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  color: #fff;
+}
+.media {
+  position: absolute;
+  inset: 0;
+  will-change: transform, filter;
+}
+.media :is(img, video) {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(16, 41, 48, 0.32) 0%, rgba(16, 41, 48, 0) 22%),
+    linear-gradient(0deg, rgba(16, 41, 48, 0.4) 0%, rgba(16, 41, 48, 0.08) 38%, rgba(16, 41, 48, 0) 60%);
+  pointer-events: none;
+}
+
+.topRow {
+  position: absolute;
+  left: calc(var(--b-frame) + 14px);
+  right: calc(var(--b-frame) + 14px);
+  top: calc(var(--header-h) + 18px);
+  z-index: 2;
+}
+.introRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+.side {
+  position: absolute;
+  z-index: 2;
+  top: 46%;
+  max-width: 300px;
+}
+.left {
+  left: calc(var(--b-frame) + 14px);
+}
+.right {
+  right: calc(var(--b-frame) + 56px);
+}
+
+.h1 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(18px, 2.6vh, 30px);
+  z-index: 2;
+  text-align: center;
+  font-weight: 300;
+}
+.wordWrap {
+  display: block;
+  will-change: transform, filter, opacity;
+}
+.giant {
+  display: inline-block;
+  font-size: 17vw;
+  color: #fff;
+}
+:global(.js) .giant {
+  visibility: hidden;
+}
+
+/* warm haze: a paper-coloured gradient with a blur behind it, raised from below by the scroll */
+.fog {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  bottom: 0;
+  height: 150%;
+  z-index: 3;
+  pointer-events: none;
+  transform: translateY(100%);
+  background: linear-gradient(
+    180deg,
+    rgba(250, 247, 242, 0) 0%,
+    rgba(250, 247, 242, 0.55) 18%,
+    rgba(250, 247, 242, 0.92) 36%,
+    #faf7f2 50%
+  );
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+}
+
+@media (max-width: 860px) {
+  .hero {
+    height: 160svh;
+  }
+  .side {
+    top: auto;
+    bottom: calc(clamp(18px, 2.6vh, 30px) + 26vw);
+  }
+  /* stacked: the caption sits above the button instead of running under it */
+  .left {
+    left: calc(var(--b-frame) + 6px);
+    right: calc(var(--b-frame) + 6px);
+    bottom: calc(clamp(18px, 2.6vh, 30px) + 26vw + 60px);
+    max-width: none;
+  }
+  .right {
+    right: calc(var(--b-frame) + 6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+  }
+  .fog {
+    display: none;
+  }
+}

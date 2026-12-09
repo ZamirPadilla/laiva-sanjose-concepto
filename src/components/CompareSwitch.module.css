@@ -1,0 +1,82 @@
+.switch {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  /* under every drawer and modal (B menu 70, B booking 75, film 90, A menu 1000) */
+  z-index: 65;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px 12px;
+  border-radius: 999px;
+  background: rgba(16, 41, 48, 0.86);
+  color: var(--crema);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 0.6s var(--ease-out),
+    opacity 0.4s;
+}
+.tucked {
+  transform: translateY(calc(100% + 24px));
+  opacity: 0;
+  pointer-events: none;
+}
+.label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-right: 4px;
+  opacity: 0.75;
+}
+.opt {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 0.3s, color 0.3s;
+}
+.opt:hover {
+  background: rgba(241, 233, 212, 0.14);
+}
+.opt[aria-current="page"] {
+  background: var(--rosa);
+  color: var(--noche);
+}
+.opt:focus-visible {
+  outline: 2px solid var(--rosa);
+  outline-offset: 2px;
+}
+/* phones: a slim vertical tab on the right edge, clear of the booking widgets at the bottom */
+@media (max-width: 900px) {
+  .switch {
+    left: auto;
+    right: 0;
+    bottom: auto;
+    top: 50%;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 18px 0 0 18px;
+    translate: 0 -50%;
+  }
+  .label {
+    display: none;
+  }
+  .opt {
+    width: 28px;
+    height: 28px;
+  }
+  .tucked {
+    transform: translateX(calc(100% + 8px));
+  }
+}
+@media print {
+  .switch {
+    display: none;
+  }
+}

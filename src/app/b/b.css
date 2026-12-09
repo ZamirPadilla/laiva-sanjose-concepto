@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Option B — the White Desert direction
+   Paper ground and petroleo ink instead of colour blocks; photography carries
+   the colour. Uppercase Magneta headings + giant light Inter (WD pairs a serif
+   with a condensed sans), hand labels where WD uses italic captions, 2px boxes.
+   Everything is scoped to .vb so option A is untouched.
+   ========================================================================== */
+
+body:has(.vb) {
+  background: #faf7f2;
+}
+
+.vb {
+  --b-bg: #faf7f2;
+  --b-ink: #102930;
+  --b-ink-2: rgba(16, 41, 48, 0.7);
+  --b-ink-3: rgba(16, 41, 48, 0.42);
+  --b-tile: #f1eadc;
+  --b-tile-2: #e8dfcc;
+  --b-line: rgba(16, 41, 48, 0.14);
+  --b-glass: rgba(16, 41, 48, 0.24);
+  --b-frame: 20px;
+  --header-h: 80px;
+  background: var(--b-bg);
+  color: var(--b-ink);
+}
+.vb ::selection {
+  background: var(--rosa);
+  color: var(--b-ink);
+}
+
+/* ---------- type ---------- */
+.vb .b-giant {
+  font-family: var(--f-body);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  line-height: 0.84;
+  white-space: nowrap;
+}
+.vb .b-title {
+  font-family: var(--f-display);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: clamp(30px, 2.95vw, 46px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+.vb .b-title--xl {
+  font-size: clamp(44px, 6.4vw, 104px);
+  line-height: 0.94;
+}
+.vb .b-title--md {
+  font-size: clamp(24px, 2.1vw, 32px);
+}
+.vb .b-statement {
+  font-family: var(--f-display);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: clamp(26px, 2.95vw, 46px);
+  line-height: 1.04;
+  letter-spacing: 0.005em;
+  text-indent: 33.333%;
+}
+/* SplitText wraps words in inline-blocks, which would each inherit the indent */
+.vb .b-statement * {
+  text-indent: 0;
+}
+.vb .b-hand {
+  font-family: var(--f-hand);
+  font-size: clamp(14px, 1.08vw, 17px);
+  line-height: 1.6;
+}
+.vb .b-kicker {
+  font-family: var(--f-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.vb .b-body {
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--b-ink-2);
+}
+.vb .b-small {
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+/* engraving used the way WD uses its pencil sketches: small, under or beside a title */
+.vb .b-sketch {
+  display: block;
+  width: auto;
+  height: clamp(64px, 6.4vw, 104px);
+  mix-blend-mode: multiply;
+  opacity: 0.42;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- buttons ---------- */
+.vb .b-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 0 30px;
+  border-radius: 2px;
+  background: var(--b-tile);
+  color: var(--b-ink);
+  font-size: 15px;
+  line-height: 1.2;
+  transition: background-color 0.45s var(--ease-out), color 0.45s var(--ease-out);
+}
+.vb .b-btn:hover {
+  background: var(--rosa);
+}
+.vb .b-btn--ink {
+  background: var(--b-ink);
+  color: var(--b-bg);
+}
+.vb .b-btn--ink:hover {
+  background: var(--rosa);
+  color: var(--b-ink);
+}
+.vb .b-btn--glass {
+  background: var(--b-glass);
+  color: #fff;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.vb .b-btn--glass:hover {
+  background: rgba(250, 247, 242, 0.92);
+  color: var(--b-ink);
+}
+.vb .b-btn svg {
+  transition: transform 0.5s var(--ease-out);
+}
+.vb .b-btn:hover svg {
+  transform: translateX(4px);
+}
+.vb .b-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+.vb .b-link svg {
+  transition: transform 0.5s var(--ease-out);
+}
+.vb .b-link:hover svg {
+  transform: translateX(5px);
+}
+.vb :is(.b-btn, .b-link):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .vb {
+    --b-frame: 12px;
+    --header-h: 64px;
+  }
+  .vb .b-statement {
+    text-indent: 18%;
+  }
+}

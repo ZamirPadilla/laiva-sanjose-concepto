@@ -1,0 +1,36 @@
+.page {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--header-h) + 60px) var(--pad) 100px;
+  overflow: hidden;
+}
+.ill {
+  right: -4vw;
+  bottom: -6vh;
+  width: min(44vw, 620px);
+  opacity: 0.16;
+}
+.inner {
+  position: relative;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.inner h1 {
+  max-width: 14ch;
+}
+.lead {
+  color: var(--muted);
+  max-width: 46ch;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 32px;
+  margin-top: 8px;
+}

@@ -1,0 +1,27 @@
+.crumbs {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+}
+.crumbs a:hover {
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.75;
+}
+.crumbs a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.caption {
+  color: #fff;
+}
+.caption i {
+  font-style: normal;
+}
+.book {
+  min-height: 48px;
+}

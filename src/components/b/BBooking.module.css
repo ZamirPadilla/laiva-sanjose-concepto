@@ -1,0 +1,255 @@
+/* WD's orange side tab, in rosa */
+.tab {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 13px;
+  border-radius: 2px 0 0 2px;
+  background: var(--rosa);
+  color: var(--b-ink);
+  font-size: 13px;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+  transition: background-color 0.4s var(--ease-out), padding 0.4s var(--ease-out);
+}
+.tab svg {
+  transform: rotate(180deg);
+}
+.tab:hover {
+  background: var(--rosa-soft);
+  padding-right: 18px;
+}
+.tab:focus-visible {
+  outline: 2px solid var(--b-ink);
+  outline-offset: -5px;
+}
+
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  visibility: hidden;
+  transition: visibility 0s linear 0.8s;
+}
+.root.open {
+  visibility: visible;
+  transition: none;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 41, 48, 0.28);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+}
+.open .scrim {
+  opacity: 1;
+}
+.panel {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  bottom: 14px;
+  width: min(480px, calc(100% - 28px));
+  display: flex;
+  flex-direction: column;
+  padding: 14px 24px 24px;
+  border-radius: 2px;
+  background: var(--b-bg);
+  color: var(--b-ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateX(calc(100% + 20px));
+  transition: transform 0.8s var(--ease-out);
+}
+.open .panel {
+  transform: none;
+}
+.photo {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  right: calc(14px + 480px + 8px);
+  width: min(30vw, 440px);
+  border-radius: 2px;
+  overflow: hidden;
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 0.9s var(--ease-out);
+}
+.open .photo {
+  clip-path: inset(0 0 0 0);
+  transition-delay: 0.12s;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--b-ink-2);
+}
+.close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 2px;
+  background: var(--b-tile);
+  color: var(--b-ink);
+  transition: background-color 0.4s var(--ease-out);
+}
+.close:hover {
+  background: var(--b-tile-2);
+}
+.title {
+  margin-top: clamp(28px, 6vh, 64px);
+}
+.hand {
+  margin-top: 10px;
+  color: var(--b-ink-2);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 28px;
+}
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 12px;
+  border-radius: 2px;
+  background: var(--b-tile);
+  color: var(--b-ink-2);
+  transition: background-color 0.3s;
+}
+.field:focus-within {
+  background: var(--b-tile-2);
+}
+.field input,
+.field select {
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--b-ink);
+  font: inherit;
+  font-size: 17px;
+  font-family: var(--f-display);
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 26px;
+}
+.field input:focus,
+.field select:focus {
+  outline: none;
+}
+.field:focus-within {
+  outline: 2px solid var(--b-ink);
+  outline-offset: -2px;
+}
+.wide {
+  grid-column: 1 / -1;
+}
+.chev {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  pointer-events: none;
+  color: var(--b-ink);
+}
+.submit {
+  grid-column: 1 / -1;
+  min-height: 64px;
+  margin-top: 4px;
+}
+
+.talk {
+  margin-top: auto;
+  padding-top: 36px;
+}
+.talkTitle {
+  color: var(--b-ink-2);
+  margin-bottom: 10px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 16px;
+  border-radius: 2px;
+  border: 1px solid var(--b-line);
+  font-size: 14px;
+  line-height: 1.35;
+  transition: background-color 0.4s var(--ease-out), border-color 0.4s;
+}
+.tile > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tile .b-kicker,
+.tile :global(.b-kicker) {
+  font-size: 10.5px;
+  color: var(--b-ink-2);
+}
+.tile:hover {
+  background: var(--b-tile);
+  border-color: transparent;
+}
+.tile:focus-visible,
+.close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1100px) {
+  .photo {
+    display: none;
+  }
+}
+/* same breakpoint as the compare switch, which takes the right edge on smaller screens */
+@media (max-width: 900px) {
+  .tab {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .panel {
+    top: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: calc(100% - 16px);
+    padding: 12px 16px 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .photo,
+  .scrim {
+    transition: none;
+  }
+}

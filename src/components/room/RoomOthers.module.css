@@ -1,0 +1,72 @@
+.others {
+  position: relative;
+  padding-block: clamp(100px, 12vw, 200px) clamp(90px, 10vw, 160px);
+}
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 26px;
+  margin-bottom: clamp(90px, 11vw, 180px);
+}
+.cta h2 {
+  max-width: 12ch;
+}
+.cta :global(.btn) {
+  --btn-bg: var(--vino);
+  --btn-hover: var(--noche);
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 18px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+}
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.card {
+  display: block;
+}
+.media {
+  aspect-ratio: 4 / 4.6;
+}
+.media img {
+  transition: transform 1.4s var(--ease-out);
+}
+.card:hover .media img {
+  transform: scale(1.06);
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  padding-top: 18px;
+}
+.meta p {
+  margin-top: 6px;
+  color: var(--muted);
+}
+.kind {
+  font-size: 0.55em;
+  opacity: 0.6;
+}
+.ill {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.75;
+}
+@media (max-width: 900px) {
+  .list {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
